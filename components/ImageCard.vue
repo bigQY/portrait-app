@@ -123,6 +123,7 @@ const checkImageContent = async () => {
         console.log('从缓存获取NSFW检测结果:', result.isNSFW)
       } else {
         console.log('Worker检测结果:', result.isNSFW)
+        console.log('详细预测:', result.predictions)
       }
     }
 
