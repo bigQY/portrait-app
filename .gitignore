@@ -1,39 +1,107 @@
 ```
-# Nuxt.js build artifacts
-.output/
-.dist/
-.nuxt/
-.node_modules/
-
-# Cache
-.cache/
-.nuxt/
-.nitro/
-
 # Environment variables
-.env
+.env*
 .env.local
-.env.*
 
 # Logs
 *.log
 
-# Dependency directories
+# Dependencies
 node_modules/
-vendor/
 
-# Editor/IDE
+# Build outputs
+dist/
+build/
+target/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py~
+*.py.class
+.Python
+env/
+venv/
+.venv/
+.ENV
+.venv.bak
+pip-log.txt
+pip-delete-this-directory.txt
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.log
+.git/
+.mypy_cache/
+.pytest_cache/
+.hypothesis/
+
+# Node.js
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+node_modules/
+dist/
+build/
+.nyc_output
+coverage/
+*.lcov
+.nodemon
+.pnp.caches
+.next/
+.nuxt/
+.vuepress/dist
+.serverless/
+webpack-stats.json
+.svelte-kit/
+.cargo/
+
+# IDE
 .vscode/
 .idea/
 *.swp
 *.swo
-*.tmp
+*~
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Coverage
-coverage/
-.nyc_output/
+ehthumbs.db
+Icon?
+.directory
+.Trashes
+*.nib
+.vagrant
+.Vagrantfile
+.vagrant/
+*.tmp
+*.temp
+*.bak
+*.orig
+*.rej
+*~
+.#*
+%*%
+._*
+.DS_Store?
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+*.DS_Store
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Icon?
+ehthumbs.db
+Thumbs.db
 ```

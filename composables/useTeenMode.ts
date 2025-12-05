@@ -16,7 +16,7 @@ const pendingMessages = new Map<number, {
 }>()
 
 // 初始化 Worker
-const initWorker = async (): Promise<boolean> => {
+const initWorker = async (useImprovedWorker = true): Promise<boolean> => {
   // 确保只在客户端执行
   if (!import.meta.client) return false
 
@@ -33,8 +33,11 @@ const initWorker = async (): Promise<boolean> => {
   // 创建新的加载Promise
   workerLoadingPromise = new Promise<boolean>((resolve, reject) => {
     try {
+      // 根据参数选择使用哪个worker
+      const workerPath = useImprovedWorker ? '/workers/nsfw-worker-improved.js' : '/workers/nsfw-worker.js'
+      
       // 创建 Worker 实例
-      workerInstance = new Worker('/workers/nsfw-worker.js')
+      workerInstance = new Worker(workerPath)
       
       // 设置消息处理器
       workerInstance.onmessage = (event) => {
@@ -61,7 +64,7 @@ const initWorker = async (): Promise<boolean> => {
 
       // Worker 创建成功，直接标记为就绪
       isWorkerReady = true
-      console.log('NSFW Worker 已准备就绪')
+      console.log(`NSFW Worker 已准备就绪 (使用: ${workerPath})`)
       resolve(true)
 
     } catch (error) {
@@ -164,12 +167,12 @@ const toggleTeenMode = () => {
 // 检测图片内容（使用 Worker）
 const classifyImage = async (imageUrl: string, cacheKey?: string) => {
   if (!isTeenModeEnabled.value || !import.meta.client) {
-    return { isNSFW: false, fromCache: false }
+    return { isNSFW: false, fromCache: false, predictions: [] }
   }
 
   try {
-    // 确保 Worker 已初始化
-    const workerReady = await initWorker()
+    // 确保 Worker 已初始化（使用改进版worker）
+    const workerReady = await initWorker(true)
     if (!workerReady) {
       throw new Error('Worker 初始化失败')
     }
@@ -180,9 +183,10 @@ const classifyImage = async (imageUrl: string, cacheKey?: string) => {
         const cacheResult = await sendMessageToWorker('CHECK_CACHE', { cacheKey })
         if (cacheResult.result !== null) {
           return {
-            isNSFW: cacheResult.result,
+            isNSFW: cacheResult.result.isNSFW,
             fromCache: true,
-            cacheKey
+            cacheKey,
+            predictions: cacheResult.result.predictions || []
           }
         }
       } catch (error) {
@@ -212,6 +216,7 @@ const classifyImage = async (imageUrl: string, cacheKey?: string) => {
     return { 
       isNSFW: false, 
       fromCache: false, 
+      predictions: [],
       error: error instanceof Error ? error.message : String(error) 
     }
   }
