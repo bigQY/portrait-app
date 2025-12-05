@@ -1,6 +1,23 @@
 import { $fetch } from 'ofetch'
 import { cache } from './cache'
 
+// 验证和清理路径，防止路径遍历攻击
+function validateAndSanitizePath(path: string): string {
+  if (typeof path !== 'string') {
+    return '/'
+  }
+  
+  // 移除路径中的相对路径引用
+  path = path.replace(/(\.\.\/|\.\/)/g, '')
+  
+  // 确保路径以 / 开头
+  if (!path.startsWith('/')) {
+    path = '/' + path
+  }
+  
+  return path
+}
+
 export interface AlistResponse<T = any> {
   code: number
   message: string
@@ -139,6 +156,7 @@ export class AlistClient {
   }
 
   public async getFile(path: string): Promise<any> {
+    path = validateAndSanitizePath(path)
     if (!this.token) await this.login()
     const response = await $fetch<AlistResponse<any>>('/api/fs/get', {
       method: 'GET',
@@ -161,6 +179,7 @@ export class AlistClient {
   }
 
   public async uploadFile(path: string, file: File): Promise<void> {
+    path = validateAndSanitizePath(path)
     if (!this.token) await this.login()
     const formData = new FormData()
     formData.append('file', file)
@@ -185,6 +204,7 @@ export class AlistClient {
   }
 
   public async deleteFile(path: string): Promise<void> {
+    path = validateAndSanitizePath(path)
     if (!this.token) await this.login()
     const response = await $fetch<AlistResponse<void>>('/api/fs/delete', {
       method: 'DELETE',

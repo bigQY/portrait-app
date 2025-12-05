@@ -3,7 +3,20 @@ import { alistClient } from '../../utils/alistClient'
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event)
-  const path = query.path as string || '/'
+  let path = query.path as string || '/'
+  
+  // 验证和清理路径，防止路径遍历攻击
+  if (typeof path !== 'string') {
+    path = '/'
+  }
+  
+  // 移除路径中的相对路径引用
+  path = path.replace(/(\.\.\/|\.\/)/g, '')
+  
+  // 确保路径以 / 开头
+  if (!path.startsWith('/')) {
+    path = '/' + path
+  }
   
   try {
     const files = await alistClient.getFiles(path)
@@ -12,9 +25,10 @@ export default defineEventHandler(async (event) => {
       data: files 
     }
   } catch (error: any) {
+    console.error(`Error in alist list API for path "${path}":`, error)
     return {
       code: 500,
-      message: error.message
+      message: 'Internal server error'
     }
   }
 })

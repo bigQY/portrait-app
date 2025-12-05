@@ -255,13 +255,7 @@ const loadAndCacheImage = async (retryCount = 0) => {
 
 onMounted(() => {
   // 在客户端首次挂载时启用骨架屏
-  let isSSR = ref(false)
-  if (import.meta.server) {
-    shouldShowSkeleton.value = false
-    isSSR.value = true
-  }
-
-  if (isSSR.value && import.meta.client) {
+  if (import.meta.client) {
     shouldShowSkeleton.value = true
   }
 
