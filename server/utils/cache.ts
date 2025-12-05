@@ -103,8 +103,8 @@ declare global {
 export class Cache {
   private static instance: Cache;
   private cache: Map<string, CacheItem<any>>;
-  // Set default TTL to 12 hours for memory cache
-  private readonly defaultTTL: number = 2 * 60 * 60 * 1000; // 12 hours in milliseconds
+  // Set default TTL to 2 hours for memory cache
+  private readonly defaultTTL: number = 2 * 60 * 60 * 1000; // 2 hours in milliseconds
   // Set Cloudflare KV TTL to 12 hours
   private readonly DbTTL: number = 2 * 60 * 60; // 12 hours in seconds
   private readonly DbClient: CacheDbClient =

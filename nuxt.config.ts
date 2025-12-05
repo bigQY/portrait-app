@@ -138,7 +138,7 @@ export default defineNuxtConfig({
         swr: process.env.NODE_ENV === 'production',
         cache: process.env.NODE_ENV === 'production' ? {
           swr: true, // 启用 SWR 缓存
-          maxAge: 2 * 60 * 60 // 20小时缓存
+          maxAge: 20 * 60 * 60 // 20小时缓存
         } : false
       },
       '/api/alist/**': { // 涵盖所有 /api/alist/ 路径
@@ -150,19 +150,19 @@ export default defineNuxtConfig({
       '/': { 
         ssr: false,
         cache: process.env.NODE_ENV === 'production' ? {
-          maxAge: 2 * 60 * 60 // 20小时缓存
+          maxAge: 20 * 60 * 60 // 20小时缓存
         } : false
       },
       '/page/**': {
         ssr: process.env.NODE_ENV === 'production',
         cache: process.env.NODE_ENV === 'production' ? {
-          maxAge: 2 * 60 * 60 // 20小时缓存
+          maxAge: 20 * 60 * 60 // 20小时缓存
         } : false
       },
       '/rankings': { // 为 rankings 页面添加缓存规则
         ssr: process.env.NODE_ENV === 'production',
         cache: process.env.NODE_ENV === 'production' ? {
-          maxAge: 2 * 60 * 60 // 20小时缓存
+          maxAge: 20 * 60 * 60 // 20小时缓存
         } : false
       }
     },
